@@ -22,7 +22,6 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[80svh] w-full flex-col overflow-hidden"
     >
-      <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <div className="mx-auto w-full max-w-6xl px-5 pt-4 sm:px-8 lg:px-10">
         <div className="h-px w-full bg-gradient-to-r from-accent/70 via-foreground/15 to-transparent rtl:bg-gradient-to-l" aria-hidden="true" />
       </div>

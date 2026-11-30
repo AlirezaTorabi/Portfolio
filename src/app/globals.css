@@ -107,23 +107,11 @@ html.light .nav-theme-pending {
 body {
   min-height: 100dvh;
   background-color: var(--background);
-  background-image:
-    radial-gradient(920px 460px at 100% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
-    radial-gradient(680px 380px at -6% 16%, color-mix(in srgb, var(--foreground) 5%, transparent), transparent 58%);
   color: var(--foreground);
   font-family: var(--font-quicksand), sans-serif;
   letter-spacing: 0;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
-}
-
-.hero-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--foreground) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 4%, transparent) 1px, transparent 1px);
-  background-position: center top;
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
 }
 
 button, a {

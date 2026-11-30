@@ -3,6 +3,7 @@ import { Caveat, Geist_Mono, Quicksand } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
 import ScrollReset from "@/components/ScrollReset";
+import SiteBackground from "@/components/SiteBackground";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
@@ -96,7 +97,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem={true}
           disableTransitionOnChange
         >
-          {children}
+          <SiteBackground />
+          <div className="relative z-10 flex flex-1 flex-col">{children}</div>
         </ThemeProvider>
       </body>
     </html>
