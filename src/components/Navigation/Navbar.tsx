@@ -246,7 +246,7 @@ export default function Navbar({ locale = "en" }: { locale?: Locale }) {
           }}
           className="pointer-events-auto -m-1.5 flex shrink-0 items-center p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <span className="relative block h-7 w-7 shrink-0 md:h-8 md:w-8">
+          <span data-site-logo-target className="relative block h-7 w-7 shrink-0 md:h-8 md:w-8">
             {/* Show different logo based on theme (dark/light) */}
             <Image
               src="/Logo/Monochrome Stencil Portrait.png"

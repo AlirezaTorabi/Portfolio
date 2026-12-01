@@ -1,6 +1,7 @@
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import LogoIntro from "@/components/LogoIntro";
 import DynamicIsland from "@/components/smoothui/dynamic-island";
 import Hero from "@/components/hero/hero";
 import Navbar from "@/components/Navigation/Navbar";
@@ -26,6 +27,7 @@ export default function PortfolioPage({ locale }: { locale: Locale }) {
 
       <ScrollProgress locale={locale} />
       <Navbar locale={locale} />
+      <LogoIntro />
 
       <main
         id="main-content"

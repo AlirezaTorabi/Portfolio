@@ -94,6 +94,10 @@ html {
   overflow-x: hidden;
 }
 
+html.logo-intro-running [data-site-logo-target] {
+  visibility: hidden;
+}
+
 html.light .nav-theme-pending {
   visibility: hidden;
 }
@@ -101,6 +105,10 @@ html.light .nav-theme-pending {
 @media (prefers-reduced-motion: reduce) {
   html {
     transition: none;
+  }
+
+  .logo-intro-overlay {
+    display: none !important;
   }
 }
 
