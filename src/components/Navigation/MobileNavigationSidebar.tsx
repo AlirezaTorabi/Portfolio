@@ -123,7 +123,7 @@ export default function MobileNavigationSidebar({
         aria-label={copy.navigation.mobile}
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`pointer-events-auto fixed inset-y-0 z-[70] flex w-[min(20rem,88vw)] flex-col border-border bg-background/95 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-20 shadow-[var(--shadow-soft)] backdrop-blur-2xl transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden ${isRtl ? "left-0 border-e" : "right-0 border-s"} ${isOpen ? "translate-x-0" : isRtl ? "-translate-x-full" : "translate-x-full"}`}
+        className={`pointer-events-auto fixed inset-y-0 z-[70] flex w-[50vw] flex-col border-border bg-background/95 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-20 shadow-[var(--shadow-soft)] backdrop-blur-2xl transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden ${isRtl ? "left-0 border-e" : "right-0 border-s"} ${isOpen ? "translate-x-0" : isRtl ? "-translate-x-full" : "translate-x-full"}`}
       >
         <nav aria-label={copy.navigation.mobile}>
           <ul className="space-y-2">
