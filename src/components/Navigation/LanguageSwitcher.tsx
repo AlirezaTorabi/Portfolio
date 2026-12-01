@@ -51,7 +51,7 @@ export default function LanguageSwitcher({
         </Button>
       </HoverCardTrigger>
       <HoverCardContent
-        side={isMobile ? (locale === "fa" ? "right" : "left") : "bottom"}
+        side={isMobile ? "top" : "bottom"}
         align="center"
         sideOffset={12}
         className="flex w-fit max-w-[220px] items-center justify-center rounded-full border border-border/80 bg-card/90 px-3 py-1.5 text-[11px] font-medium leading-none whitespace-nowrap text-card-foreground shadow-[var(--shadow-soft)] backdrop-blur-md"

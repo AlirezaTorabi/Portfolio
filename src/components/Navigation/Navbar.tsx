@@ -224,9 +224,9 @@ export default function Navbar({ locale = "en" }: { locale?: Locale }) {
 
   return (
     <header
-      className="pointer-events-none fixed inset-x-0 top-3 z-50 isolate px-3 md:px-4 lg:px-5"
+      className="pointer-events-none fixed inset-x-0 top-3 z-[90] isolate px-3 md:z-50 md:px-4 lg:px-5"
     >
-      <div className="relative mx-auto flex h-[68px] max-w-[1480px] items-center justify-between gap-4 rounded-[18px] border border-foreground/12 bg-background/90 px-3 shadow-[0_22px_56px_-30px_rgba(15,23,42,0.42)] backdrop-blur-xl md:px-4 lg:px-5">
+        <div className="relative mx-auto flex h-[68px] max-w-[1480px] items-center justify-between gap-4 px-3 md:px-4 lg:px-5">
         <Link
           href={locale === "fa" ? "/fa" : "/"}
           aria-label={copy.navigation.home}
@@ -247,18 +247,27 @@ export default function Navbar({ locale = "en" }: { locale?: Locale }) {
           className="pointer-events-auto -m-1.5 flex shrink-0 items-center p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span className="relative block h-7 w-7 shrink-0 md:h-8 md:w-8">
+            {/* Show different logo based on theme (dark/light) */}
             <Image
-              src="/at-logo-light.png"
-              alt="Alireza Torabi Logo"
+              src="/Logo/Monochrome Stencil Portrait.png"
+              alt="Alireza Torabi Logo Light"
               fill
               sizes="36px"
               loading="eager"
-              className="object-contain dark:brightness-0 dark:invert"
+              className="object-contain block dark:hidden"
+            />
+            <Image
+              src="/Logo/Inverted Stencil Portrait Avatar.png"
+              alt="Alireza Torabi Logo Dark"
+              fill
+              sizes="36px"
+              loading="eager"
+              className="object-contain hidden dark:block"
             />
           </span>
         </Link>
 
-        <div className="pointer-events-auto absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
+        <div className="pointer-events-auto absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 rounded-full border border-border/70 bg-card/90 px-1.5 py-1 shadow-[var(--shadow-soft)] backdrop-blur-xl md:block">
           <GooeyNav
             items={localizedItems}
             activeIndex={activeIndex}
@@ -289,7 +298,6 @@ export default function Navbar({ locale = "en" }: { locale?: Locale }) {
           <MobileNavigationSidebar
             items={localizedItems}
             activeIndex={activeIndex}
-            theme={navTheme}
             locale={locale}
             onNavigate={handleNavigate}
           />

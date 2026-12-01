@@ -22,20 +22,19 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[80svh] w-full flex-col overflow-hidden"
     >
-      <div className="mx-auto w-full max-w-6xl px-5 pt-4 sm:px-8 lg:px-10">
-        <div className="h-px w-full bg-gradient-to-r from-accent/70 via-foreground/15 to-transparent rtl:bg-gradient-to-l" aria-hidden="true" />
-      </div>
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-5 pt-14 sm:px-8 sm:pb-6 sm:pt-18 lg:px-10 lg:pt-18">
         <div className="grid flex-1 grid-cols-1 content-center items-center gap-y-5 py-5 sm:gap-y-7 sm:py-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:grid-rows-[auto_auto] md:gap-x-8 lg:gap-x-12 lg:gap-y-6 lg:py-7 xl:gap-x-16">
           <div className="order-1 min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
             <Reveal delay={0.12}>
-              <p className="mb-4 inline-flex min-w-0 items-center gap-2.5 rounded-[8px] border border-border/20 bg-card/10 px-2.5 py-1 text-[0.6875rem] font-medium text-foreground/75 shadow-[0_4px_10px_rgba(15,23,42,0.015)] backdrop-blur-sm sm:text-sm">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_8px_color-mix(in_srgb,var(--accent)_55%,transparent)]"
-                />
-                <span className="min-w-0">{copy.role}</span>
-              </p>
+              <div className="mb-4 flex justify-center md:justify-start">
+                <p className="inline-flex w-fit max-w-full min-w-0 items-center gap-2.5 rounded-[8px] border border-border/20 bg-card/10 px-2.5 py-1 text-[0.6875rem] font-medium text-foreground/75 shadow-[0_4px_10px_rgba(15,23,42,0.015)] backdrop-blur-sm sm:text-sm">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_8px_color-mix(in_srgb,var(--accent)_55%,transparent)]"
+                  />
+                  <span className="min-w-0">{copy.role}</span>
+                </p>
+              </div>
             </Reveal>
 
             <AnimatedHeading
@@ -51,30 +50,42 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
                   : { fontFamily: "var(--font-caveat), cursive", fontWeight: 600 }
               }
               lines={[
-                { text: copy.name[0] },
+                { text: `${copy.name[0]} ${copy.name[1]}`, className: "md:hidden" },
+                { text: copy.name[0], className: "hidden md:block" },
                 {
                   text: copy.name[1],
-                  className:
-                    "ps-[0.08em] sm:ps-[0.12em] lg:ps-[0.16em]",
+                  className: "hidden md:block ps-[0.08em] md:ps-[0.12em] lg:ps-[0.16em]",
                 },
               ]}
             />
           </div>
 
-          <div className="order-3 min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+          <div className="order-2 min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
             <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_68%)]"
-              />
-              <div className="overflow-hidden rounded-[1.6rem] border border-border/80 bg-card/75 p-3 shadow-[0_30px_70px_-36px_rgba(20,25,18,0.45)] backdrop-blur-sm sm:p-4">
-                <div className="mb-3 flex items-center justify-between gap-3 px-1">
-                  <span className="font-mono text-[0.62rem] text-accent">01</span>
-                  <span className="truncate font-mono text-[0.62rem] text-foreground/50">
-                    {locale === "fa" ? "نمونه‌کار / رابط کاربری" : "Selected work / UI design"}
+              <div className="overflow-hidden rounded-[1.4rem] border border-foreground/12 bg-card/90 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.38)] backdrop-blur-md">
+                <div className="flex items-center justify-between gap-3 border-b border-foreground/10 px-4 py-3 sm:px-5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="shrink-0 font-mono text-xs font-medium text-accent">01</span>
+                    <span aria-hidden="true" className="h-4 w-px shrink-0 bg-foreground/15" />
+                    <span className="truncate font-mono text-[0.6rem] uppercase tracking-[0.08em] text-foreground/55">
+                      {locale === "fa" ? "نمونه‌کار / رابط کاربری" : "Selected work / UI design"}
+                    </span>
+                  </div>
+                  <span aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
+                    <span className="size-2.5 rounded-full bg-[#1767ff] ring-1 ring-foreground/10" />
+                    <span className="size-2.5 rounded-full bg-[#102766] ring-1 ring-foreground/10" />
+                    <span className="size-2.5 rounded-full bg-[#f7f8fb] ring-1 ring-foreground/15" />
                   </span>
                 </div>
-                <div className="overflow-hidden rounded-2xl bg-background/80">
+                <div className="relative isolate overflow-hidden bg-background/75 px-3 py-3 sm:px-5 sm:py-5">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(color-mix(in_srgb,var(--foreground)_13%,transparent)_0.7px,transparent_0.7px)] [background-size:18px_18px]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-3 rounded-[1rem] border border-foreground/8 sm:inset-4"
+                  />
                   <Image
                     src="/hero-img/Professional%20UI_UX%20Creative%20Vector.png"
                     alt="Professional UI/UX creative vector illustration"
@@ -82,20 +93,20 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
                     height={1002}
                     preload
                     sizes="(max-width: 1023px) 90vw, 46vw"
-                    className="mx-auto h-auto max-h-[32rem] w-full object-contain"
+                    className="relative z-10 mx-auto h-auto max-h-[18rem] w-auto max-w-full object-contain drop-shadow-[0_14px_20px_rgba(15,23,42,0.12)] sm:max-h-[32rem] sm:w-full"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="order-2 min-w-0 md:col-span-1 md:col-start-1 md:row-start-2 md:self-start">
+          <div className="order-3 min-w-0 md:col-span-1 md:col-start-1 md:row-start-2 md:self-start">
             <p className="max-w-[28rem] text-pretty text-base leading-7 text-foreground/65 sm:leading-8">
               {locale === "en" ? (
                 <>
                   <Highlighter
                     action="underline"
-                    color="#facc15"
+                    color="var(--accent)"
                     strokeWidth={1.5}
                     animationDuration={700}
                     padding={1.5}
@@ -122,7 +133,7 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
                 <>
                   <Highlighter
                     action="underline"
-                    color="#facc15"
+                    color="var(--accent)"
                     strokeWidth={1.5}
                     animationDuration={700}
                     padding={1.5}
@@ -136,7 +147,7 @@ export default function Hero({ locale = "en" }: { locale?: Locale }) {
                   {"، "}
                   <Highlighter
                     action="highlight"
-                    color="#60a5fa"
+                    color="var(--accent)"
                     strokeWidth={1.6}
                     animationDuration={700}
                     padding={1.2}

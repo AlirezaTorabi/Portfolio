@@ -2,8 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import GooeyNav, { type GooeyNavItem } from "@/components/Navigation/GooeyNav";
+import { useEffect, useRef, useState } from "react";
+import type { GooeyNavItem } from "@/components/Navigation/GooeyNav";
 import LanguageSwitcher from "@/components/Navigation/LanguageSwitcher";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { translations, type Locale } from "@/lib/translations";
@@ -11,7 +11,6 @@ import { translations, type Locale } from "@/lib/translations";
 interface MobileNavigationSidebarProps {
   items: GooeyNavItem[];
   activeIndex: number;
-  theme: "light" | "dark";
   locale: Locale;
   onNavigate: (index: number) => void;
 }
@@ -19,7 +18,6 @@ interface MobileNavigationSidebarProps {
 export default function MobileNavigationSidebar({
   items,
   activeIndex,
-  theme,
   locale,
   onNavigate,
 }: MobileNavigationSidebarProps) {
@@ -28,17 +26,6 @@ export default function MobileNavigationSidebar({
   const copy = translations[locale];
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const sidebarRef = useRef<HTMLElement>(null);
-  const controlsRef = useRef<HTMLDivElement>(null);
-  const iconOnlyItems = useMemo(
-    () =>
-      items.map((item) => ({
-        ...item,
-        ariaLabel: item.ariaLabel ?? item.label,
-        label: undefined,
-      })),
-    [items],
-  );
-
   function closeMenu() {
     setIsOpen(false);
     menuButtonRef.current?.focus();
@@ -60,9 +47,6 @@ export default function MobileNavigationSidebar({
         menuButtonRef.current,
         ...Array.from(
           sidebarRef.current.querySelectorAll<HTMLElement>("a[href], button"),
-        ),
-        ...Array.from(
-          controlsRef.current?.querySelectorAll<HTMLElement>("button") ?? [],
         ),
       ].filter((element): element is HTMLElement => Boolean(element));
 
@@ -124,23 +108,12 @@ export default function MobileNavigationSidebar({
           </span>
         </Button>
 
-        <div
-          ref={controlsRef}
-          dir={isRtl ? "rtl" : "ltr"}
-          data-mobile-controls
-          aria-hidden={!isOpen}
-          inert={!isOpen}
-          className={`pointer-events-auto absolute end-0 top-full z-[80] mt-1 flex w-11 flex-col items-center gap-0 rounded-full border border-border bg-card/90 p-0 shadow-[var(--shadow-soft)] transition-[opacity,translate] duration-200 ease-out will-change-[translate,opacity] motion-reduce:transition-none ${isOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"}`}
-        >
-          <ThemeSwitcher locale={locale} />
-          <LanguageSwitcher locale={locale} onNavigate={closeMenu} />
-        </div>
       </div>
 
       <div
         aria-hidden="true"
         onClick={closeMenu}
-        className={`fixed inset-0 z-[60] cursor-default bg-transparent transition-opacity duration-200 ease-out md:hidden ${isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-[60] cursor-default bg-black/20 backdrop-blur-[1px] transition-opacity duration-200 ease-out md:hidden ${isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
       />
 
       <aside
@@ -150,31 +123,35 @@ export default function MobileNavigationSidebar({
         aria-label={copy.navigation.mobile}
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`pointer-events-auto fixed left-1/2 top-1/2 z-[70] flex w-fit max-w-[calc(100%-70px)] -translate-x-1/2 items-center rounded-full border border-border/80 bg-background/75 px-2 py-1 shadow-[var(--shadow-soft)] backdrop-blur-2xl transition-[translate,opacity] duration-200 ease-out will-change-translate motion-reduce:transition-none md:hidden ${isOpen ? "-translate-y-1/2 opacity-100" : "-translate-y-[calc(150%+10px)] opacity-0"}`}
+        className={`pointer-events-auto fixed inset-y-0 z-[70] flex w-[min(20rem,88vw)] flex-col border-border bg-background/95 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-20 shadow-[var(--shadow-soft)] backdrop-blur-2xl transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden ${isRtl ? "left-0 border-e" : "right-0 border-s"} ${isOpen ? "translate-x-0" : isRtl ? "-translate-x-full" : "translate-x-full"}`}
       >
-        <GooeyNav
-          items={iconOnlyItems}
-          activeIndex={activeIndex}
-          label={copy.navigation.mobile}
-          theme={theme}
-          locale={locale}
-          color="#2563eb"
-          activeTextColor="#f5f8ff"
-          size="sm"
-          frame={false}
-          particleCount={12}
-          spread={56}
-          animationTime={600}
-          timeVariance={300}
-          gooeyness={0.5}
-          wobble={0.5}
-          hoverEffect
-          onChange={(index) => {
-            onNavigate(index);
-          }}
-          colors={["#2563eb", "#1d4ed8", "#93c5fd"]}
-          className="w-full [&>div]:w-full [&_ul]:w-full [&_ul]:flex-nowrap [&_ul]:items-center [&_ul]:justify-center [&_ul]:gap-3 max-[440px]:[&_ul]:gap-0 [&_li]:w-auto [&_a]:h-11 [&_a]:w-16 [&_a]:justify-center [&_a]:gap-0 [&_a]:px-0 [&_a]:py-0 [&_li>span]:h-11 [&_li>span]:w-16 [&_li>span]:justify-center [&_li>span]:px-0 [&_li>span]:py-0 max-[440px]:[&_a]:h-11 max-[440px]:[&_a]:w-11 max-[440px]:[&_li>span]:h-11 max-[440px]:[&_li>span]:w-11"
-        />
+        <nav aria-label={copy.navigation.mobile}>
+          <ul className="space-y-2">
+            {items.map((item, index) => (
+              <li key={`${item.href ?? item.label ?? "mobile-item"}-${index}`}>
+                <a
+                  href={item.href ?? "#top"}
+                  aria-label={item.ariaLabel ?? item.label}
+                  aria-current={index === activeIndex ? "location" : undefined}
+                  onClick={() => {
+                    onNavigate(index);
+                    closeMenu();
+                  }}
+                  className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${index === activeIndex ? "bg-[#2563eb] text-white" : "text-foreground/75 hover:bg-muted hover:text-foreground"}`}
+                >
+                  <span className="inline-flex size-5 shrink-0 items-center justify-center [&_svg]:size-5">
+                    {item.icon}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mt-auto flex items-center justify-center gap-2 border-t border-border/70 pt-4">
+          <ThemeSwitcher locale={locale} />
+          <LanguageSwitcher locale={locale} onNavigate={closeMenu} />
+        </div>
       </aside>
     </>
   );

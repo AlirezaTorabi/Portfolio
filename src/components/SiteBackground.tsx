@@ -15,16 +15,19 @@ export default function SiteBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0,black_6px)]"
     >
       <LightRays
         followMouse={false}
         raysOrigin="top-center"
-        raysColor={isDark ? "#f07b62" : "#d84f37"}
-        intensity={isDark ? 1 : 0.85}
-        opacity={isDark ? 0.8 : 0.5}
+        raysColor={isDark ? "#60a5fa" : "#3b82f6"}
+        intensity={0.75}
+        opacity={isDark ? 0.44 : 0.52}
         fadeDistance={isDark ? 1.4 : 1.8}
-        rayLength={2.8}
+        rayLength={3}
+        lightSpread={0.56}
+        raySharpness={0.5}
+        lightMode={!isDark}
         className="h-full w-full"
       />
     </div>
