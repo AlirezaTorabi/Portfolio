@@ -95,15 +95,6 @@ const CONTACT_CHANNELS: readonly ContactChannel[] = [
   },
 ];
 
-function IdleContent({ locale }: { locale: Locale }) {
-  return (
-    <div className="flex items-center gap-2 px-4 py-2.5">
-      <span aria-hidden="true" className="size-1.5 bg-accent" />
-      <span className="text-xs font-medium text-white/75">{translations[locale].contact.idle}</span>
-    </div>
-  );
-}
-
 function ChannelContent({ channel, locale }: { channel: ContactChannel; locale: Locale }) {
   const { Icon } = channel;
   const isRtl = locale === "fa";
@@ -213,32 +204,31 @@ export default function DynamicIsland({ className = "", locale = "en" }: { class
         id={panelId}
         layout
         transition={layoutTransition}
-        className="w-fit max-w-full overflow-hidden rounded-full border border-white/15 bg-black/95 shadow-xl backdrop-blur-xl"
+        aria-hidden={!activeChannel}
+        className={`${activeChannel ? "" : "hidden"} w-fit max-w-full overflow-hidden rounded-full border border-white/15 bg-black/95 shadow-xl backdrop-blur-xl`}
       >
         <AnimatePresence initial={false} mode="popLayout">
-          <motion.div
-            key={activeChannel?.method ?? "idle"}
-            layout
-            initial={
-              shouldReduceMotion
-                ? false
-                : { opacity: 0, scale: 0.92, filter: "blur(5px)" }
-            }
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, scale: 0.92, filter: "blur(5px)" }
-            }
-            transition={contentTransition}
-            className="text-white"
-          >
-            {activeChannel ? (
+          {activeChannel ? (
+            <motion.div
+              key={activeChannel.method}
+              layout
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, scale: 0.92, filter: "blur(5px)" }
+              }
+              animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.92, filter: "blur(5px)" }
+              }
+              transition={contentTransition}
+              className="text-white"
+            >
               <ChannelContent channel={activeChannel} locale={locale} />
-            ) : (
-              <IdleContent locale={locale} />
-            )}
-          </motion.div>
+            </motion.div>
+          ) : null}
         </AnimatePresence>
       </motion.div>
 

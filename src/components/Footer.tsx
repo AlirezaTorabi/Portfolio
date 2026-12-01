@@ -8,7 +8,6 @@ const focusRing =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export default function Footer({ locale = "en" }: { locale?: Locale }) {
-  const year = new Date().getFullYear();
   const copy = translations[locale].footer;
   const isRtl = locale === "fa";
   const navigation = [
@@ -89,30 +88,31 @@ export default function Footer({ locale = "en" }: { locale?: Locale }) {
           </div>
         </Reveal>
 
-        <div className="mt-6 flex items-center justify-center gap-2 py-4 text-center text-[0.6875rem] font-medium text-foreground/50">
-          <span>© {year}</span>
-          <span aria-hidden="true">•</span>
+        <div className="mt-6 flex justify-center py-4">
           <a
             href="https://alito.ir/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-[8px] border border-foreground/10 bg-foreground px-2.5 py-1 text-background transition-all duration-200 hover:opacity-90"
+            aria-label={locale === "fa" ? "وب‌سایت علیرضا ترابی" : "Alireza Torabi website"}
+            className={`inline-flex items-center justify-center gap-3 rounded-full text-sm font-medium text-foreground/65 transition-opacity duration-200 hover:opacity-80 ${focusRing}`}
           >
-            <Image
-              src="/avatar-img/Cool Blue-Haired Avatar Sticker.png"
-              alt="Alireza Torabi avatar"
-              width={20}
-              height={20}
-              className="h-5 w-5 rounded-full object-cover dark:hidden"
-            />
-            <Image
-              src="/avatar-img/Cool Blue Hoodie Avatar.png"
-              alt="Alireza Torabi avatar"
-              width={20}
-              height={20}
-              className="hidden h-5 w-5 rounded-full object-cover dark:block"
-            />
-            <span>{locale === "fa" ? "طراحی و توسعه" : "Design & development"}</span>
+            <span className="relative block size-12 sm:size-14">
+              <Image
+                src="/Logo/Monochrome Stencil Portrait.png"
+                alt=""
+                fill
+                sizes="56px"
+                className="block object-contain dark:hidden"
+              />
+              <Image
+                src="/Logo/Inverted Stencil Portrait Avatar.png"
+                alt=""
+                fill
+                sizes="56px"
+                className="hidden object-contain dark:block"
+              />
+            </span>
+            <span>Design &amp; development</span>
           </a>
         </div>
       </div>
